@@ -8,6 +8,7 @@ import {
 } from '@expo/ui/swift-ui'
 import {
   type FilterForSamples,
+  type FilterForSamplesAnd,
   queryQuantitySamplesWithAnchor,
 } from '@kingstinct/react-native-healthkit'
 import { QuantityTypes } from '@kingstinct/react-native-healthkit/modules'
@@ -80,22 +81,26 @@ export default function QuantitiesScreen() {
     } else {
       setAnchor(undefined)
 
-      const userEnteredFilters: FilterForSamples =
-        includeUserEntered === false
-          ? {
-              withMetadataKey: 'HKWasUserEntered',
-              operatorType: 'notEqualTo',
-              value: true,
-            }
-          : {}
+      const filters: FilterForSamplesAnd['AND'] = [
+        {
+          startDate: fromDate,
+          endDate: toDate,
+        },
+      ]
+
+      if (!includeUserEntered) {
+        filters.push({
+          withMetadataKey: 'HKWasUserEntered',
+          operatorType: 'notEqualTo',
+          value: true,
+        })
+      }
 
       const samples = await QuantityTypes.queryQuantitySamples(
         selectedQuantityType,
         {
           filter: {
-            startDate: fromDate,
-            endDate: toDate,
-            ...userEnteredFilters,
+            AND: filters,
           },
           ascending: selectedOption === 'Ascending',
         },

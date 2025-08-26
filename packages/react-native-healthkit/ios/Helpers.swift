@@ -90,11 +90,11 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
             throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize unrecognized workout duration predicate operator \(durationPredicate.predicateOperator.rawValue)")
 
         case .eigth(let or):
-            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try or.OR.map { predicate in
+            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR.map { predicate in
                 return try createPredicateForWorkout(filter: predicate)
             })
         case .ninth(let and):
-            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try and.AND
+            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND
                 .map { predicate in
                     return try createPredicateForWorkout(filter: predicate)
                 })
