@@ -12,40 +12,65 @@ var store = HKHealthStore.init()
 var quantityTypeUnitCache = [HKQuantityType: HKUnit]()
 
 func getUnitToUse(unitOverride: String?, quantityType: HKQuantityType) async throws -> HKUnit {
+    print("[HEALTHKIT DEBUG] 🔧 getUnitToUse called for quantityType: \(quantityType.identifier)")
+    print("[HEALTHKIT DEBUG] 🔧 unitOverride: \(String(describing: unitOverride))")
+
     if let unitOverride = unitOverride {
+        print("[HEALTHKIT DEBUG] 🔧 Using unit override: \(unitOverride)")
         let unit = HKUnit(from: unitOverride)
 
         if !quantityType.is(compatibleWith: unit) {
+            print("[HEALTHKIT DEBUG] 🔧 ❌ Unit \(unitOverride) is incompatible with \(quantityType.identifier)")
             throw RuntimeError.error(withMessage: "[react-native-healthkit] Unit \(unitOverride) is incompatible with \(quantityType.identifier)")
         }
 
+        print("[HEALTHKIT DEBUG] 🔧 ✅ Unit override is compatible")
         return unit
     }
 
-    if let preferredUnit = try await getPreferredUnitsInternal(quantityTypes: [quantityType]).first?.value {
-        return preferredUnit
+    print("[HEALTHKIT DEBUG] 🔧 No unit override, getting preferred unit...")
+    do {
+        if let preferredUnit = try await getPreferredUnitsInternal(quantityTypes: [quantityType]).first?.value {
+            print("[HEALTHKIT DEBUG] 🔧 ✅ Found preferred unit: \(preferredUnit)")
+            return preferredUnit
+        }
+    } catch {
+        print("[HEALTHKIT DEBUG] 🔧 ❌ Failed to get preferred units: \(error.localizedDescription)")
+        throw error
     }
 
+    print("[HEALTHKIT DEBUG] 🔧 ❌ No preferred unit found for \(quantityType.identifier)")
     throw RuntimeError.error(withMessage: "[react-native-healthkit] Must specify a unit for \(quantityType.identifier)")
 }
 
 func getPreferredUnitsInternal(quantityTypes: [HKQuantityType], forceUpdate: Bool? = false) async throws -> [HKQuantityType: HKUnit] {
+    print("[HEALTHKIT DEBUG] 🔧 getPreferredUnitsInternal called for types: \(quantityTypes.map { $0.identifier })")
+    print("[HEALTHKIT DEBUG] 🔧 forceUpdate: \(String(describing: forceUpdate))")
 
     if forceUpdate != true {
         let itemsInCache = quantityTypeUnitCache.filter { (quantityType: HKQuantityType, _: HKUnit) in
             return quantityTypes.contains(where: { $0 == quantityType })
         }
+        print("[HEALTHKIT DEBUG] 🔧 Items in cache: \(itemsInCache.count), requested: \(quantityTypes.count)")
         if itemsInCache.count == quantityTypes.count {
+            print("[HEALTHKIT DEBUG] 🔧 ✅ Using cached units")
             return itemsInCache
         }
     }
 
+    print("[HEALTHKIT DEBUG] 🔧 Calling store.preferredUnits...")
     return try await withCheckedThrowingContinuation { continuation in
         store.preferredUnits(for: Set(quantityTypes)) {
             (typePerUnits: [HKQuantityType: HKUnit], error: Error?) in
             if let error = error {
+                print("[HEALTHKIT DEBUG] 🔧 ❌ store.preferredUnits failed: \(error.localizedDescription)")
+                print("[HEALTHKIT DEBUG] 🔧 ❌ Error type: \(type(of: error))")
+                print("[HEALTHKIT DEBUG] 🔧 ❌ Error code: \((error as NSError).code)")
+                print("[HEALTHKIT DEBUG] 🔧 ❌ Error domain: \((error as NSError).domain)")
                 return continuation.resume(throwing: error)
             }
+
+            print("[HEALTHKIT DEBUG] 🔧 ✅ store.preferredUnits succeeded: \(typePerUnits)")
 
             typePerUnits.forEach { (type: HKQuantityType, unit: HKUnit) in
                 quantityTypeUnitCache.updateValue(unit, forKey: type)
