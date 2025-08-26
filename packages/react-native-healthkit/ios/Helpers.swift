@@ -64,6 +64,15 @@ func createPredicateForWorkout(filter: PredicateForWorkouts) throws -> NSPredica
 func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd_WorkoutActivityTypePredicate_WorkoutDurationPredicate_PredicateForWorkoutsOr_PredicateForWorkoutsAnd?) throws -> NSPredicate? {
     if let filter = filter {
         switch filter {
+        case .eigth(let or):
+            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR.compactMap { predicate in
+                return try createPredicateForWorkout(filter: predicate)
+            })
+        case .ninth(let and):
+            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND
+                .compactMap { predicate in
+                    return try createPredicateForWorkout(filter: predicate)
+                })
         case .first(let uuidWrapper):
             return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
         case .second(let uuidsWrapper):
@@ -88,15 +97,6 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
                 return HKQuery.predicateForWorkouts(with: op, duration: durationPredicate.durationInSeconds)
             }
             throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize unrecognized workout duration predicate operator \(durationPredicate.predicateOperator.rawValue)")
-        case .eigth(let or):
-            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR.map { predicate in
-                return try createPredicateForWorkout(filter: predicate)
-            })
-        case .ninth(let and):
-            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND
-                .map { predicate in
-                    return try createPredicateForWorkout(filter: predicate)
-                })
         }
     }
 
