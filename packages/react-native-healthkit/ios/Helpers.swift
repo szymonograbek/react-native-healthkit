@@ -40,13 +40,13 @@ func createPredicateForWorkout(filter: PredicateForWorkouts) throws -> NSPredica
             return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
         case .third(let metadataKey):
             return try createMetadataPredicate(metadataKey: metadataKey)
-        case .fourth(let dateFilter):
-            return createDatePredicate(dateFilter: dateFilter)
-        case .fifth(let w):
+        case .fourth(let w):
           if let w = w.workout as? WorkoutProxy {
             return w.workoutPredicate
           }
           throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+        case .fifth(let dateFilter):
+            return createDatePredicate(dateFilter: dateFilter)
         case .sixth(let activityType):
             if let activityType = HKWorkoutActivityType.init(rawValue: UInt(activityType.workoutActivityType.rawValue)) {
                 return HKQuery.predicateForWorkouts(with: activityType)
@@ -61,7 +61,7 @@ func createPredicateForWorkout(filter: PredicateForWorkouts) throws -> NSPredica
     }
 }
 
-func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_WorkoutActivityTypePredicate_WorkoutDurationPredicate_PredicateForWorkoutsOr_PredicateForWorkoutsAnd?) throws -> NSPredicate? {
+func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd_WorkoutActivityTypePredicate_WorkoutDurationPredicate_PredicateForWorkoutsOr_PredicateForWorkoutsAnd?) throws -> NSPredicate? {
     if let filter = filter {
         switch filter {
         case .first(let uuidWrapper):
@@ -70,13 +70,13 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
             return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
         case .third(let metadataKey):
             return try createMetadataPredicate(metadataKey: metadataKey)
-        case .fourth(let dateFilter):
-            return createDatePredicate(dateFilter: dateFilter)
-        case .fifth(let w):
-          if let w = w.workout as? WorkoutProxy {
+        case .fourth(let workoutPredicate):
+          if let w = workoutPredicate.workout as? WorkoutProxy {
             return w.workoutPredicate
           }
           throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+        case .fifth(let dateFilter):
+            return createDatePredicate(dateFilter: dateFilter)
         case .sixth(let activityType):
             if let activityType = HKWorkoutActivityType.init(rawValue: UInt(activityType.workoutActivityType.rawValue)) {
                 return HKQuery.predicateForWorkouts(with: activityType)
@@ -88,13 +88,12 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
                 return HKQuery.predicateForWorkouts(with: op, duration: durationPredicate.durationInSeconds)
             }
             throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize unrecognized workout duration predicate operator \(durationPredicate.predicateOperator.rawValue)")
-
         case .eigth(let or):
-            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try or.OR.map { predicate in
+            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR.map { predicate in
                 return try createPredicateForWorkout(filter: predicate)
             })
         case .ninth(let and):
-            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try and.AND
+            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND
                 .map { predicate in
                     return try createPredicateForWorkout(filter: predicate)
                 })
@@ -149,7 +148,7 @@ func createMetadataPredicate(metadataKey: PredicateWithMetadataKey) throws -> NS
       case .second(let doubleValue):
           actualValue = NSNumber(value: doubleValue)
       case .third(let boolValue):
-          actualValue = NSNumber(value: boolValue ? 1 : 0)
+          actualValue = NSNumber(value: boolValue)
       case .fourth(let dateValue):
           actualValue = dateValue
     }
@@ -180,31 +179,32 @@ func createMetadataPredicate(metadataKey: PredicateWithMetadataKey) throws -> NS
     )
 }
 
-func createPredicate(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr?) throws -> NSPredicate? {
+func createPredicate(filter: Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd?) throws -> NSPredicate? {
     if let filter = filter {
         switch filter {
-            case .first(let uuidWrapper):
-                return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
-            case .second(let uuidsWrapper):
-                return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
-            case .third(let metadataKey):
-                return try createMetadataPredicate(metadataKey: metadataKey)
-            case .fourth(let dateFilter):
-                return createDatePredicate(dateFilter: dateFilter)
-            case .fifth(let w):
-              if let w = w.workout as? WorkoutProxy {
-                return w.workoutPredicate
-              }
-              throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
-            case .sixth(let and):
-                return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND.map { predicate in
+            case .first(let and):
+                let subPredicates = try and.AND.map { predicate in
                     return try createPredicateForSamples(filter: predicate)
-                })
-            case .seventh(let or):
+                }
+                return NSCompoundPredicate.init(andPredicateWithSubpredicates: subPredicates)
+            case .second(let or):
                 return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR
                     .map { predicate in
                     return try createPredicateForSamples(filter: predicate)
                 })
+            case .third(let uuidWrapper):
+                return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
+            case .fourth(let uuidsWrapper):
+                return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
+            case .fifth(let metadataKey):
+                return try createMetadataPredicate(metadataKey: metadataKey)
+            case .sixth(let w):
+              if let w = w.workout as? WorkoutProxy {
+                return w.workoutPredicate
+              }
+              throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+            case .seventh(let dateFilter):
+                return createDatePredicate(dateFilter: dateFilter)
         }
     }
     return nil
@@ -218,67 +218,67 @@ func createPredicateForSamples(filter: PredicateForSamples) throws -> NSPredicat
             return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
         case .third(let metadataKey):
             return try createMetadataPredicate(metadataKey: metadataKey)
-        case .fourth(let dateFilter):
-            return createDatePredicate(dateFilter: dateFilter)
-        case .fifth(let w):
+        case .fourth(let w):
           if let w = w.workout as? WorkoutProxy {
             return w.workoutPredicate
           }
           throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+        case .fifth(let dateFilter):
+            return createDatePredicate(dateFilter: dateFilter)
     }
 }
 
 func createPredicateForSamples(filter: FilterForSamples) throws -> NSPredicate {
     switch filter {
-    case .first(let uuidWrapper):
-        return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
-    case .second(let uuidsWrapper):
-        return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
-    case .third(let metadataKey):
-        return try createMetadataPredicate(metadataKey: metadataKey)
-    case .fourth(let dateFilter):
-        return createDatePredicate(dateFilter: dateFilter)
-    case .fifth(let w):
-      if let w = w.workout as? WorkoutProxy {
-        return w.workoutPredicate
-      }
-      throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
-    case .sixth(let and):
+    case .first(let and):
         return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND.map { predicate in
             return try createPredicateForSamples(filter: predicate)
         })
-    case .seventh(let or):
+    case .second(let or):
         return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR
             .map { predicate in
             return try createPredicateForSamples(filter: predicate)
         })
+    case .third(let uuidWrapper):
+        return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
+    case .fourth(let uuidsWrapper):
+        return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
+    case .fifth(let metadataKey):
+        return try createMetadataPredicate(metadataKey: metadataKey)
+    case .sixth(let w):
+      if let w = w.workout as? WorkoutProxy {
+        return w.workoutPredicate
+      }
+      throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+    case .seventh(let dateFilter):
+        return createDatePredicate(dateFilter: dateFilter)
     }
 }
 
-func createPredicateForSamples(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr) throws -> NSPredicate {
+func createPredicateForSamples(filter: Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd) throws -> NSPredicate {
     switch filter {
-    case .first(let uuidWrapper):
-        return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
-    case .second(let uuidsWrapper):
-        return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
-    case .third(let metadataKey):
-        return try createMetadataPredicate(metadataKey: metadataKey)
-    case .fourth(let dateFilter):
-        return createDatePredicate(dateFilter: dateFilter)
-    case .fifth(let w):
-      if let w = w.workout as? WorkoutProxy {
-        return w.workoutPredicate
-      }
-      throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
-    case .sixth(let and):
-        return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND.map { predicate in
-            return try createPredicateForSamples(filter: predicate)
-        })
-    case .seventh(let or):
-        return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR
-            .map { predicate in
-            return try createPredicateForSamples(filter: predicate)
-        })
+        case .first(let and):
+            return NSCompoundPredicate.init(andPredicateWithSubpredicates: try and.AND.map { predicate in
+                return try createPredicateForSamples(filter: predicate)
+            })
+        case .second(let or):
+            return NSCompoundPredicate.init(orPredicateWithSubpredicates: try or.OR
+                .map { predicate in
+                return try createPredicateForSamples(filter: predicate)
+            })
+        case .third(let uuidWrapper):
+            return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
+        case .fourth(let uuidsWrapper):
+            return createUUIDsPredicate(uuidsWrapper: uuidsWrapper)
+        case .fifth(let metadataKey):
+            return try createMetadataPredicate(metadataKey: metadataKey)
+        case .sixth(let w):
+            if let w = w.workout as? WorkoutProxy {
+                return w.workoutPredicate
+            }
+            throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
+        case .seventh(let dateFilter):
+            return createDatePredicate(dateFilter: dateFilter)
     }
 }
 

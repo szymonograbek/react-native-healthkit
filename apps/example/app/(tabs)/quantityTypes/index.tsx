@@ -80,23 +80,32 @@ export default function QuantitiesScreen() {
     } else {
       setAnchor(undefined)
 
-      const userEnteredFilters: FilterForSamples =
+      const baseFilter: FilterForSamples = {
+        startDate: fromDate,
+        endDate: toDate,
+      }
+
+      const filter: FilterForSamples =
         includeUserEntered === false
           ? {
-              withMetadataKey: 'HKWasUserEntered',
-              operatorType: 'notEqualTo',
-              value: true,
+              AND: [
+                {
+                  startDate: fromDate,
+                  endDate: toDate,
+                },
+                {
+                  withMetadataKey: 'HKWasUserEntered',
+                  operatorType: 'notEqualTo',
+                  value: true,
+                },
+              ],
             }
-          : {}
+          : baseFilter
 
       const samples = await QuantityTypes.queryQuantitySamples(
         selectedQuantityType,
         {
-          filter: {
-            startDate: fromDate,
-            endDate: toDate,
-            ...userEnteredFilters,
-          },
+          filter,
           ascending: selectedOption === 'Ascending',
         },
       )

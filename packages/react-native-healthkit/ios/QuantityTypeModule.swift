@@ -314,13 +314,35 @@ class QuantityTypeModule: HybridQuantityTypeModuleSpec {
                     var enumerateTo = Date()
 
                     if let filter = options?.filter {
-                        switch filter {
-                        case .fourth(let dateFilter):
-                            enumerateFrom = dateFilter.startDate ?? enumerateFrom
-                            enumerateTo = dateFilter.endDate ?? enumerateTo
-                        default:
-                            break
+                        func extractDateRangeFromFilter(from filter: Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd) {
+                            switch filter {
+                                case .seventh(let dateFilter):
+                                    enumerateFrom = dateFilter.startDate ?? enumerateFrom
+                                    enumerateTo = dateFilter.endDate ?? enumerateTo
+                                case .first(let and):
+                                    for predicate in and.AND {
+                                        extractDateRangeFromPredicate(from: predicate)
+                                    }
+                                case .second(let or):
+                                    for predicate in or.OR {
+                                        extractDateRangeFromPredicate(from: predicate)
+                                    }
+                                default:
+                                    break
+                                }
                         }
+
+                        func extractDateRangeFromPredicate(from predicate: PredicateForSamples) {
+                            switch predicate {
+                                case .fifth(let dateFilter):
+                                    enumerateFrom = dateFilter.startDate ?? enumerateFrom
+                                    enumerateTo = dateFilter.endDate ?? enumerateTo
+                                default:
+                                    break
+                                }
+                        }
+
+                        extractDateRangeFromFilter(from: filter)
                     }
 
                     statistics.enumerateStatistics(from: enumerateFrom, to: enumerateTo) { stats, _ in

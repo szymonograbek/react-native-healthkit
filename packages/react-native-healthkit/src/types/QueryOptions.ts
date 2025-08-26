@@ -64,16 +64,16 @@ type _Strict<U, UAll extends U = U> = U extends any
 export type StrictUnion<U extends object> = _Strict<U>
 
 export type FilterForSamples =
-  | PredicateForSamples
   | FilterForSamplesAnd
   | FilterForSamplesOr
+  | PredicateForSamples
 
 export type PredicateForSamples =
   | PredicateWithUUID
   | PredicateWithUUIDs
   | PredicateWithMetadataKey
-  | PredicateWithStartAndEnd
   | PredicateFromWorkout
+  | PredicateWithStartAndEnd
 /**
  * Generic options for querying.
  */
