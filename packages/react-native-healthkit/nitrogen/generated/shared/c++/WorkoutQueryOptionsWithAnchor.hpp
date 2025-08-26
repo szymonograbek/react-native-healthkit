@@ -24,10 +24,10 @@ namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `WorkoutActivityTypePredicate` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct WorkoutActivityTypePredicate; }
 // Forward declaration of `WorkoutDurationPredicate` to properly resolve imports.
@@ -43,8 +43,8 @@ namespace margelo::nitro::healthkit { struct PredicateForWorkoutsAnd; }
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 #include "WorkoutActivityTypePredicate.hpp"
 #include "WorkoutDurationPredicate.hpp"
 #include "PredicateForWorkoutsOr.hpp"
@@ -59,13 +59,13 @@ namespace margelo::nitro::healthkit {
   public:
     std::optional<std::string> energyUnit     SWIFT_PRIVATE;
     std::optional<std::string> distanceUnit     SWIFT_PRIVATE;
-    std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>> filter     SWIFT_PRIVATE;
+    std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>> filter     SWIFT_PRIVATE;
     std::optional<double> limit     SWIFT_PRIVATE;
     std::optional<std::string> anchor     SWIFT_PRIVATE;
 
   public:
     WorkoutQueryOptionsWithAnchor() = default;
-    explicit WorkoutQueryOptionsWithAnchor(std::optional<std::string> energyUnit, std::optional<std::string> distanceUnit, std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>> filter, std::optional<double> limit, std::optional<std::string> anchor): energyUnit(energyUnit), distanceUnit(distanceUnit), filter(filter), limit(limit), anchor(anchor) {}
+    explicit WorkoutQueryOptionsWithAnchor(std::optional<std::string> energyUnit, std::optional<std::string> distanceUnit, std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>> filter, std::optional<double> limit, std::optional<std::string> anchor): energyUnit(energyUnit), distanceUnit(distanceUnit), filter(filter), limit(limit), anchor(anchor) {}
   };
 
 } // namespace margelo::nitro::healthkit
@@ -82,7 +82,7 @@ namespace margelo::nitro {
       return WorkoutQueryOptionsWithAnchor(
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, "energyUnit")),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, "distanceUnit")),
-        JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
+        JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, "limit")),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, "anchor"))
       );
@@ -91,7 +91,7 @@ namespace margelo::nitro {
       jsi::Object obj(runtime);
       obj.setProperty(runtime, "energyUnit", JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.energyUnit));
       obj.setProperty(runtime, "distanceUnit", JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.distanceUnit));
-      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::toJSI(runtime, arg.filter));
+      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::toJSI(runtime, arg.filter));
       obj.setProperty(runtime, "limit", JSIConverter<std::optional<double>>::toJSI(runtime, arg.limit));
       obj.setProperty(runtime, "anchor", JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.anchor));
       return obj;
@@ -103,7 +103,7 @@ namespace margelo::nitro {
       jsi::Object obj = value.getObject(runtime);
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, "energyUnit"))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, "distanceUnit"))) return false;
-      if (!JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
+      if (!JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate, PredicateForWorkoutsOr, PredicateForWorkoutsAnd>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, "limit"))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, "anchor"))) return false;
       return true;

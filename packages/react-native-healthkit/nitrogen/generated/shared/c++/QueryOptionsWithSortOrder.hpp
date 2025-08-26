@@ -18,30 +18,30 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
+// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
+// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
 // Forward declaration of `PredicateWithUUID` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 // Forward declaration of `PredicateWithUUIDs` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
-// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
-// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 
 #include <optional>
 #include <variant>
+#include "FilterForSamplesAnd.hpp"
+#include "FilterForSamplesOr.hpp"
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
-#include "FilterForSamplesAnd.hpp"
-#include "FilterForSamplesOr.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 
 namespace margelo::nitro::healthkit {
 
@@ -51,12 +51,12 @@ namespace margelo::nitro::healthkit {
   struct QueryOptionsWithSortOrder {
   public:
     std::optional<bool> ascending     SWIFT_PRIVATE;
-    std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>> filter     SWIFT_PRIVATE;
+    std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>> filter     SWIFT_PRIVATE;
     std::optional<double> limit     SWIFT_PRIVATE;
 
   public:
     QueryOptionsWithSortOrder() = default;
-    explicit QueryOptionsWithSortOrder(std::optional<bool> ascending, std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>> filter, std::optional<double> limit): ascending(ascending), filter(filter), limit(limit) {}
+    explicit QueryOptionsWithSortOrder(std::optional<bool> ascending, std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>> filter, std::optional<double> limit): ascending(ascending), filter(filter), limit(limit) {}
   };
 
 } // namespace margelo::nitro::healthkit
@@ -72,14 +72,14 @@ namespace margelo::nitro {
       jsi::Object obj = arg.asObject(runtime);
       return QueryOptionsWithSortOrder(
         JSIConverter<std::optional<bool>>::fromJSI(runtime, obj.getProperty(runtime, "ascending")),
-        JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
+        JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, "limit"))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const QueryOptionsWithSortOrder& arg) {
       jsi::Object obj(runtime);
       obj.setProperty(runtime, "ascending", JSIConverter<std::optional<bool>>::toJSI(runtime, arg.ascending));
-      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::toJSI(runtime, arg.filter));
+      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::toJSI(runtime, arg.filter));
       obj.setProperty(runtime, "limit", JSIConverter<std::optional<double>>::toJSI(runtime, arg.limit));
       return obj;
     }
@@ -89,7 +89,7 @@ namespace margelo::nitro {
       }
       jsi::Object obj = value.getObject(runtime);
       if (!JSIConverter<std::optional<bool>>::canConvert(runtime, obj.getProperty(runtime, "ascending"))) return false;
-      if (!JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
+      if (!JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, "limit"))) return false;
       return true;
     }

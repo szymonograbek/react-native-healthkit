@@ -19,21 +19,21 @@ public extension FilterForSamplesAnd {
    * Create a new instance of `FilterForSamplesAnd`.
    */
   init(AND: [PredicateForSamples]) {
-    self.init({ () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__ in
-      var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__(AND.count)
+    self.init({ () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__ in
+      var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__(AND.count)
       for __item in AND {
-        __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_ in
+        __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_ in
           switch __item {
             case .first(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .second(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .third(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .fourth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .fifth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
           }
         }().variant)
       }
@@ -45,7 +45,7 @@ public extension FilterForSamplesAnd {
     @inline(__always)
     get {
       return self.__AND.map({ __item in { () -> PredicateForSamples in
-        let __variant = bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__item)
+        let __variant = bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__item)
         switch __variant.index() {
           case 0:
             let __actual = __variant.get_0()
@@ -69,21 +69,21 @@ public extension FilterForSamplesAnd {
     }
     @inline(__always)
     set {
-      self.__AND = { () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__ in
-        var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__(newValue.count)
+      self.__AND = { () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__ in
+        var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__(newValue.count)
         for __item in newValue {
-          __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_ in
+          __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_ in
             switch __item {
               case .first(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .second(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .third(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .fourth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .fifth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             }
           }().variant)
         }

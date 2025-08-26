@@ -16,20 +16,20 @@ namespace ReactNativeHealthkit { class HybridQuantityTypeModuleSpec_cxx; }
 namespace margelo::nitro::healthkit { enum class QuantityTypeIdentifier; }
 // Forward declaration of `AnyMap` to properly resolve imports.
 namespace NitroModules { class AnyMap; }
+// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
+// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
 // Forward declaration of `PredicateWithUUID` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 // Forward declaration of `PredicateWithUUIDs` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
-// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
-// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateWithMetadataOperator` to properly resolve imports.
 namespace margelo::nitro::healthkit { enum class PredicateWithMetadataOperator; }
 // Forward declaration of `HybridWorkoutProxySpec` to properly resolve imports.
@@ -69,13 +69,13 @@ namespace margelo::nitro::healthkit { struct QueryOptionsWithAnchorAndUnit; }
 #include <chrono>
 #include <NitroModules/AnyMap.hpp>
 #include <variant>
+#include "FilterForSamplesAnd.hpp"
+#include "FilterForSamplesOr.hpp"
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
-#include "FilterForSamplesAnd.hpp"
-#include "FilterForSamplesOr.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 #include <vector>
 #include <optional>
 #include "PredicateWithMetadataOperator.hpp"
@@ -151,7 +151,7 @@ namespace margelo::nitro::healthkit {
       auto __value = std::move(__result.value());
       return __value;
     }
-    inline std::shared_ptr<Promise<bool>> deleteQuantitySamples(QuantityTypeIdentifier identifier, const std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>& filter) override {
+    inline std::shared_ptr<Promise<bool>> deleteQuantitySamples(QuantityTypeIdentifier identifier, const std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>& filter) override {
       auto __result = _swiftPart.deleteQuantitySamples(static_cast<int>(identifier), filter);
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());

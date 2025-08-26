@@ -14,8 +14,8 @@ public indirect enum PredicateForWorkouts {
   case first(PredicateWithUUID)
   case second(PredicateWithUUIDs)
   case third(PredicateWithMetadataKey)
-  case fourth(PredicateWithStartAndEnd)
-  case fifth(PredicateFromWorkout)
+  case fourth(PredicateFromWorkout)
+  case fifth(PredicateWithStartAndEnd)
   case sixth(WorkoutActivityTypePredicate)
   case seventh(WorkoutDurationPredicate)
 }

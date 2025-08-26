@@ -18,30 +18,30 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
+// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
+// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
 // Forward declaration of `PredicateWithUUID` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 // Forward declaration of `PredicateWithUUIDs` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
-// Forward declaration of `FilterForSamplesAnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesAnd; }
-// Forward declaration of `FilterForSamplesOr` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct FilterForSamplesOr; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 
 #include <optional>
 #include <variant>
+#include "FilterForSamplesAnd.hpp"
+#include "FilterForSamplesOr.hpp"
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
-#include "FilterForSamplesAnd.hpp"
-#include "FilterForSamplesOr.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 #include <string>
 
 namespace margelo::nitro::healthkit {
@@ -51,12 +51,12 @@ namespace margelo::nitro::healthkit {
    */
   struct StatisticsQueryOptions {
   public:
-    std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>> filter     SWIFT_PRIVATE;
+    std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>> filter     SWIFT_PRIVATE;
     std::optional<std::string> unit     SWIFT_PRIVATE;
 
   public:
     StatisticsQueryOptions() = default;
-    explicit StatisticsQueryOptions(std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>> filter, std::optional<std::string> unit): filter(filter), unit(unit) {}
+    explicit StatisticsQueryOptions(std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>> filter, std::optional<std::string> unit): filter(filter), unit(unit) {}
   };
 
 } // namespace margelo::nitro::healthkit
@@ -71,13 +71,13 @@ namespace margelo::nitro {
     static inline StatisticsQueryOptions fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       jsi::Object obj = arg.asObject(runtime);
       return StatisticsQueryOptions(
-        JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
+        JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::fromJSI(runtime, obj.getProperty(runtime, "filter")),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, "unit"))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const StatisticsQueryOptions& arg) {
       jsi::Object obj(runtime);
-      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::toJSI(runtime, arg.filter));
+      obj.setProperty(runtime, "filter", JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::toJSI(runtime, arg.filter));
       obj.setProperty(runtime, "unit", JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.unit));
       return obj;
     }
@@ -86,7 +86,7 @@ namespace margelo::nitro {
         return false;
       }
       jsi::Object obj = value.getObject(runtime);
-      if (!JSIConverter<std::optional<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, FilterForSamplesAnd, FilterForSamplesOr>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
+      if (!JSIConverter<std::optional<std::variant<FilterForSamplesAnd, FilterForSamplesOr, PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd>>>::canConvert(runtime, obj.getProperty(runtime, "filter"))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, "unit"))) return false;
       return true;
     }

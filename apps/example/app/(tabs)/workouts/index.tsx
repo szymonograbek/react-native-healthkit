@@ -1,5 +1,8 @@
 import { List } from '@expo/ui/swift-ui'
-import { queryWorkoutSamplesWithAnchor } from '@kingstinct/react-native-healthkit'
+import {
+  queryWorkoutSamples,
+  queryWorkoutSamplesWithAnchor,
+} from '@kingstinct/react-native-healthkit'
 import {
   WorkoutActivityType,
   type WorkoutSample,
@@ -19,12 +22,21 @@ export default function WorkoutsScreen() {
   const [anchor, setAnchor] = useState<string>()
   const [deletedSamples, setDeletedSamples] = useState<readonly string[]>([])
 
-  const queryWorkoutSamples = useCallback(async (anchor?: string) => {
+  const queryWorkoutSamples2 = useCallback(async (anchor?: string) => {
     try {
       const startedAt = Date.now()
       const { workouts, deletedSamples, newAnchor } =
         await queryWorkoutSamplesWithAnchor({ anchor })
       setQueryTime(Date.now() - startedAt)
+
+      const res = await queryWorkoutSamples({
+        filter: {
+          startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), // Last 30 days
+          endDate: new Date(),
+        },
+      })
+
+      console.log('res', JSON.stringify(res, null, 2))
 
       console.log(workouts[0])
 
@@ -38,8 +50,8 @@ export default function WorkoutsScreen() {
   }, [])
 
   useEffect(() => {
-    queryWorkoutSamples()
-  }, [queryWorkoutSamples])
+    queryWorkoutSamples2()
+  }, [queryWorkoutSamples2])
 
   return (
     <View style={{ flex: 1 }}>
@@ -47,7 +59,7 @@ export default function WorkoutsScreen() {
         queryTime={queryTime}
         anchor={anchor}
         deletedSamples={deletedSamples}
-        onFetchMore={() => queryWorkoutSamples(anchor)}
+        onFetchMore={() => queryWorkoutSamples2(anchor)}
       />
 
       <List scrollEnabled>

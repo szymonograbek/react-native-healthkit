@@ -35,8 +35,8 @@ type _Strict<U, UAll extends U = U> = U extends any ? ComputeRaw<U & {
     [K in Exclude<AllKeys<UAll>, keyof U>]?: never;
 }> : never;
 export type StrictUnion<U extends object> = _Strict<U>;
-export type FilterForSamples = PredicateForSamples | FilterForSamplesAnd | FilterForSamplesOr;
-export type PredicateForSamples = PredicateWithUUID | PredicateWithUUIDs | PredicateWithMetadataKey | PredicateWithStartAndEnd | PredicateFromWorkout;
+export type FilterForSamples = FilterForSamplesAnd | FilterForSamplesOr | PredicateForSamples;
+export type PredicateForSamples = PredicateWithUUID | PredicateWithUUIDs | PredicateWithMetadataKey | PredicateFromWorkout | PredicateWithStartAndEnd;
 /**
  * Generic options for querying.
  */

@@ -19,25 +19,25 @@ public extension PredicateForWorkoutsOr {
    * Create a new instance of `PredicateForWorkoutsOr`.
    */
   init(OR: [PredicateForWorkouts]) {
-    self.init({ () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate__ in
-      var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate__(OR.count)
+    self.init({ () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate__ in
+      var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate__(OR.count)
       for __item in OR {
-        __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_ in
+        __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_ in
           switch __item {
             case .first(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .second(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .third(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .fourth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .fifth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .sixth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             case .seventh(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
           }
         }().variant)
       }
@@ -49,7 +49,7 @@ public extension PredicateForWorkoutsOr {
     @inline(__always)
     get {
       return self.__OR.map({ __item in { () -> PredicateForWorkouts in
-        let __variant = bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__item)
+        let __variant = bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__item)
         switch __variant.index() {
           case 0:
             let __actual = __variant.get_0()
@@ -79,25 +79,25 @@ public extension PredicateForWorkoutsOr {
     }
     @inline(__always)
     set {
-      self.__OR = { () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate__ in
-        var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate__(newValue.count)
+      self.__OR = { () -> bridge.std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate__ in
+        var __vector = bridge.create_std__vector_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate__(newValue.count)
         for __item in newValue {
-          __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_ in
+          __vector.push_back({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_ in
             switch __item {
               case .first(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .second(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .third(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .fourth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .fifth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .sixth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
               case .seventh(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
+                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__WorkoutActivityTypePredicate__WorkoutDurationPredicate_(__value)
             }
           }().variant)
         }

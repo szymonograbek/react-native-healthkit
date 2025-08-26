@@ -121,15 +121,25 @@ class CoreModule: HybridCoreModuleSpec {
     }
 
     func requestAuthorization(toShare: [SampleTypeIdentifierWriteable], toRead: [ObjectTypeIdentifier]) throws -> Promise<Bool> {
+        print("[HEALTHKIT DEBUG] 🚀 requestAuthorization called")
+        print("[HEALTHKIT DEBUG] 📤 toShare identifiers: \(toShare.map { $0.stringValue })")
+        print("[HEALTHKIT DEBUG] 📥 toRead identifiers: \(toRead.map { $0.stringValue })")
+
         let share = sampleTypesFromArray(typeIdentifiersWriteable: toShare)
         let toRead = objectTypesFromArray(typeIdentifiers: toRead)
 
+        print("[HEALTHKIT DEBUG] 📤 toShare HKSampleTypes: \(share.map { $0.identifier })")
+        print("[HEALTHKIT DEBUG] 📥 toRead HKObjectTypes: \(toRead.map { $0.identifier })")
+
         return Promise.async {
             try await withCheckedThrowingContinuation { continuation in
+                print("[HEALTHKIT DEBUG] 📞 Calling store.requestAuthorization...")
                 store.requestAuthorization(toShare: share, read: toRead) { status, error in
                     if let error = error {
+                        print("[HEALTHKIT DEBUG] ❌ requestAuthorization failed with error: \(error.localizedDescription)")
                         continuation.resume(throwing: error)
                     } else {
+                        print("[HEALTHKIT DEBUG] ✅ requestAuthorization completed with status: \(status)")
                         continuation.resume(returning: status)
                     }
                 }

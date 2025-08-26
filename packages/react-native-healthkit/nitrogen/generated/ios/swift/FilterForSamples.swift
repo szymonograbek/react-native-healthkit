@@ -11,11 +11,11 @@
  */
 @frozen
 public indirect enum FilterForSamples {
-  case first(PredicateWithUUID)
-  case second(PredicateWithUUIDs)
-  case third(PredicateWithMetadataKey)
-  case fourth(PredicateWithStartAndEnd)
-  case fifth(PredicateFromWorkout)
-  case sixth(FilterForSamplesAnd)
-  case seventh(FilterForSamplesOr)
+  case first(FilterForSamplesAnd)
+  case second(FilterForSamplesOr)
+  case third(PredicateWithUUID)
+  case fourth(PredicateWithUUIDs)
+  case fifth(PredicateWithMetadataKey)
+  case sixth(PredicateFromWorkout)
+  case seventh(PredicateWithStartAndEnd)
 }

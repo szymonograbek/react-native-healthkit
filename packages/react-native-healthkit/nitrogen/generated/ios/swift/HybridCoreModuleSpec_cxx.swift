@@ -399,7 +399,7 @@ public class HybridCoreModuleSpec_cxx {
   }
 
   @inline(__always)
-  public final func deleteObjects(objectTypeIdentifier: Int32, filter: bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_) -> bridge.Result_std__shared_ptr_Promise_double___ {
+  public final func deleteObjects(objectTypeIdentifier: Int32, filter: bridge.std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_) -> bridge.Result_std__shared_ptr_Promise_double___ {
     do {
       let __result = try self.__implementation.deleteObjects(objectTypeIdentifier: margelo.nitro.healthkit.ObjectTypeIdentifier(rawValue: objectTypeIdentifier)!, filter: { () -> FilterForSamples in
         let __variant = filter

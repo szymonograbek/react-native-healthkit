@@ -52,16 +52,37 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
     }
 
     func queryWorkoutSamples(options: WorkoutQueryOptions) throws -> Promise<[HybridWorkoutProxySpec]> {
-        let predicate = try createPredicateForWorkout(filter: options.filter)
+        print("[HEALTHKIT DEBUG] 🏃 queryWorkoutSamples called")
+        print("[HEALTHKIT DEBUG] 🏃 options.filter: \(String(describing: options.filter))")
+        print("[HEALTHKIT DEBUG] 🏃 options.limit: \(String(describing: options.limit))")
+        print("[HEALTHKIT DEBUG] 🏃 options.ascending: \(String(describing: options.ascending))")
+        print("[HEALTHKIT DEBUG] 🏃 options.energyUnit: \(String(describing: options.energyUnit))")
+        print("[HEALTHKIT DEBUG] 🏃 options.distanceUnit: \(String(describing: options.distanceUnit))")
+
+        print("[HEALTHKIT DEBUG] 🏃 Creating predicate...")
+        let predicate: NSPredicate?
+        do {
+            predicate = try createPredicateForWorkout(filter: options.filter)
+            print("[HEALTHKIT DEBUG] 🏃 ✅ Predicate created: \(String(describing: predicate))")
+        } catch {
+            print("[HEALTHKIT DEBUG] 🏃 ❌ Failed to create predicate: \(error.localizedDescription)")
+            throw error
+        }
 
         let limit = getQueryLimit(options.limit)
+        print("[HEALTHKIT DEBUG] 🏃 Query limit: \(limit)")
 
         return Promise.async {
+            print("[HEALTHKIT DEBUG] 🏃 Getting energy unit...")
             let energyUnit = try await getUnitToUse(unitOverride: options.energyUnit, quantityType: HKQuantityType(.activeEnergyBurned))
+            print("[HEALTHKIT DEBUG] 🏃 ✅ Energy unit: \(energyUnit)")
 
+            print("[HEALTHKIT DEBUG] 🏃 Getting distance unit...")
             let distanceUnit = try await getUnitToUse(unitOverride: options.distanceUnit, quantityType: HKQuantityType(.distanceWalkingRunning))
+            print("[HEALTHKIT DEBUG] 🏃 ✅ Distance unit: \(distanceUnit)")
 
             return try await withCheckedThrowingContinuation { continuation in
+                print("[HEALTHKIT DEBUG] 🏃 Creating HKSampleQuery...")
                 let q = HKSampleQuery(
                     sampleType: .workoutType(),
                     predicate: predicate,
@@ -69,27 +90,38 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
                     sortDescriptors: getSortDescriptors(ascending: options.ascending ?? true)
                 ) { (_: HKSampleQuery, samples: [HKSample]?, error: Error?) in
                     if let error = error {
+                        print("[HEALTHKIT DEBUG] 🏃 ❌ Query failed with error: \(error.localizedDescription)")
+                        print("[HEALTHKIT DEBUG] 🏃 ❌ Error type: \(type(of: error))")
+                        print("[HEALTHKIT DEBUG] 🏃 ❌ Error code: \((error as NSError).code)")
+                        print("[HEALTHKIT DEBUG] 🏃 ❌ Error domain: \((error as NSError).domain)")
                         return continuation.resume(throwing: error)
                     }
 
                     guard let samples = samples else {
+                        print("[HEALTHKIT DEBUG] 🏃 ❌ No samples returned")
                         return continuation.resume(throwing: RuntimeError.error(withMessage: "Empty response"))
                     }
 
+                    print("[HEALTHKIT DEBUG] 🏃 ✅ Query returned \(samples.count) samples")
+
                     let workoutProxies = samples.compactMap { s in
                         if let workout = s as? HKWorkout {
+                            print("[HEALTHKIT DEBUG] 🏃 ✅ Processing workout: \(workout.workoutActivityType.rawValue)")
                             return WorkoutProxy.init(
                                 workout: workout,
                                 distanceUnit: distanceUnit,
                                 energyUnit: energyUnit
                             )
                         }
+                        print("[HEALTHKIT DEBUG] 🏃 ⚠️ Sample is not HKWorkout: \(type(of: s))")
                         return nil
                     }
 
+                    print("[HEALTHKIT DEBUG] 🏃 ✅ Created \(workoutProxies.count) workout proxies")
                     return continuation.resume(returning: workoutProxies)
                 }
 
+                print("[HEALTHKIT DEBUG] 🏃 Executing query...")
                 store.execute(q)
             }
         }
@@ -239,18 +271,41 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
     }
 
     func queryWorkoutSamplesWithAnchor(options: WorkoutQueryOptionsWithAnchor) throws -> Promise<QueryWorkoutSamplesWithAnchorResponse> {
-        let predicate = try createPredicateForWorkout(filter: options.filter)
+        print("[HEALTHKIT DEBUG] ⚓ queryWorkoutSamplesWithAnchor called")
+        print("[HEALTHKIT DEBUG] ⚓ options.filter: \(String(describing: options.filter))")
+        print("[HEALTHKIT DEBUG] ⚓ options.limit: \(String(describing: options.limit))")
+        print("[HEALTHKIT DEBUG] ⚓ options.anchor: \(String(describing: options.anchor))")
+        print("[HEALTHKIT DEBUG] ⚓ options.energyUnit: \(String(describing: options.energyUnit))")
+        print("[HEALTHKIT DEBUG] ⚓ options.distanceUnit: \(String(describing: options.distanceUnit))")
+
+        print("[HEALTHKIT DEBUG] ⚓ Creating predicate...")
+        let predicate: NSPredicate?
+        do {
+            predicate = try createPredicateForWorkout(filter: options.filter)
+            print("[HEALTHKIT DEBUG] ⚓ ✅ Predicate created: \(String(describing: predicate))")
+        } catch {
+            print("[HEALTHKIT DEBUG] ⚓ ❌ Failed to create predicate: \(error.localizedDescription)")
+            throw error
+        }
 
         let limit = getQueryLimit(options.limit)
+        print("[HEALTHKIT DEBUG] ⚓ Query limit: \(limit)")
 
+        print("[HEALTHKIT DEBUG] ⚓ Deserializing anchor...")
         let actualAnchor = try deserializeHKQueryAnchor(base64String: options.anchor)
+        print("[HEALTHKIT DEBUG] ⚓ ✅ Anchor: \(String(describing: actualAnchor))")
 
         return Promise.async {
+            print("[HEALTHKIT DEBUG] ⚓ Getting energy unit...")
             let energyUnit = try await getUnitToUse(unitOverride: options.energyUnit, quantityType: HKQuantityType(.activeEnergyBurned))
+            print("[HEALTHKIT DEBUG] ⚓ ✅ Energy unit: \(energyUnit)")
 
+            print("[HEALTHKIT DEBUG] ⚓ Getting distance unit...")
             let distanceUnit = try await getUnitToUse(unitOverride: options.energyUnit, quantityType: HKQuantityType(.distanceWalkingRunning))
+            print("[HEALTHKIT DEBUG] ⚓ ✅ Distance unit: \(distanceUnit)")
 
             return try await withCheckedThrowingContinuation { continuation in
+                print("[HEALTHKIT DEBUG] ⚓ Creating HKAnchoredObjectQuery...")
                 let q = HKAnchoredObjectQuery(
                     type: .workoutType(),
                     predicate: predicate,
@@ -265,10 +320,15 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
                         error: Error?
                     ) in
                     if let error = error {
+                        print("[HEALTHKIT DEBUG] ⚓ ❌ Anchor query failed with error: \(error.localizedDescription)")
+                        print("[HEALTHKIT DEBUG] ⚓ ❌ Error type: \(type(of: error))")
+                        print("[HEALTHKIT DEBUG] ⚓ ❌ Error code: \((error as NSError).code)")
+                        print("[HEALTHKIT DEBUG] ⚓ ❌ Error domain: \((error as NSError).domain)")
                         return continuation.resume(throwing: error)
                     }
 
                     guard let samples = s, let newAnchor = newAnchor else {
+                        print("[HEALTHKIT DEBUG] ⚓ ❌ Empty response - samples: \(String(describing: s)), newAnchor: \(String(describing: newAnchor))")
                         return continuation.resume(
                             throwing: RuntimeError.error(
                                 withMessage: "Empty response"
@@ -276,20 +336,27 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
                         )
                     }
 
+                    print("[HEALTHKIT DEBUG] ⚓ ✅ Anchor query returned \(samples.count) samples")
+                    print("[HEALTHKIT DEBUG] ⚓ ✅ Deleted samples: \(deletedSamples?.count ?? 0)")
+
                     let workoutProxies = samples.compactMap { s in
                         if let workout = s as? HKWorkout {
+                            print("[HEALTHKIT DEBUG] ⚓ ✅ Processing anchor workout: \(workout.workoutActivityType.rawValue)")
                             return WorkoutProxy.init(
                                 workout: workout,
                                 distanceUnit: distanceUnit,
                                 energyUnit: energyUnit
                             )
                         }
+                        print("[HEALTHKIT DEBUG] ⚓ ⚠️ Anchor sample is not HKWorkout: \(type(of: s))")
                         return nil
                     }
 
                     let deletedSamples = deletedSamples?.map({ sample in
                         return serializeDeletedSample(sample: sample)
                     }) ?? []
+
+                    print("[HEALTHKIT DEBUG] ⚓ ✅ Created \(workoutProxies.count) workout proxies from anchor query")
 
                     let returnValue = QueryWorkoutSamplesWithAnchorResponse(
                         workouts: workoutProxies,
@@ -300,6 +367,7 @@ class WorkoutsModule: HybridWorkoutsModuleSpec {
                     return continuation.resume(returning: returnValue)
                 }
 
+                print("[HEALTHKIT DEBUG] ⚓ Executing anchor query...")
                 store.execute(q)
             }
         }

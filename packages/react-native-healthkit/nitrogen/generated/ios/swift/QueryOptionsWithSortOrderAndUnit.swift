@@ -18,7 +18,7 @@ public extension QueryOptionsWithSortOrderAndUnit {
   /**
    * Create a new instance of `QueryOptionsWithSortOrderAndUnit`.
    */
-  init(unit: String?, ascending: Bool?, filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr?, limit: Double?) {
+  init(unit: String?, ascending: Bool?, filter: Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd?, limit: Double?) {
     self.init({ () -> bridge.std__optional_std__string_ in
       if let __unwrappedValue = unit {
         return bridge.create_std__optional_std__string_(std.string(__unwrappedValue))
@@ -31,24 +31,24 @@ public extension QueryOptionsWithSortOrderAndUnit {
       } else {
         return .init()
       }
-    }(), { () -> bridge.std__optional_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr__ in
+    }(), { () -> bridge.std__optional_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__ in
       if let __unwrappedValue = filter {
-        return bridge.create_std__optional_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr__({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_ in
+        return bridge.create_std__optional_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__({ () -> bridge.std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_ in
           switch __unwrappedValue {
             case .first(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .second(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .third(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .fourth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .fifth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .sixth(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             case .seventh(let __value):
-              return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+              return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
           }
         }().variant)
       } else {
@@ -103,13 +103,13 @@ public extension QueryOptionsWithSortOrderAndUnit {
     }
   }
 
-  var filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr? {
+  var filter: Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd? {
     @inline(__always)
     get {
-      return { () -> Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr? in
+      return { () -> Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd? in
         if let __unwrapped = self.__filter.value {
-          return { () -> Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr in
-            let __variant = bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__unwrapped)
+          return { () -> Variant_FilterForSamplesAnd_FilterForSamplesOr_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd in
+            let __variant = bridge.std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__unwrapped)
             switch __variant.index() {
               case 0:
                 let __actual = __variant.get_0()
@@ -143,24 +143,24 @@ public extension QueryOptionsWithSortOrderAndUnit {
     }
     @inline(__always)
     set {
-      self.__filter = { () -> bridge.std__optional_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr__ in
+      self.__filter = { () -> bridge.std__optional_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__ in
         if let __unwrappedValue = newValue {
-          return bridge.create_std__optional_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr__({ () -> bridge.std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_ in
+          return bridge.create_std__optional_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd__({ () -> bridge.std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_ in
             switch __unwrappedValue {
               case .first(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .second(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .third(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .fourth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .fifth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .sixth(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
               case .seventh(let __value):
-                return bridge.create_std__variant_PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateWithStartAndEnd__PredicateFromWorkout__FilterForSamplesAnd__FilterForSamplesOr_(__value)
+                return bridge.create_std__variant_FilterForSamplesAnd__FilterForSamplesOr__PredicateWithUUID__PredicateWithUUIDs__PredicateWithMetadataKey__PredicateFromWorkout__PredicateWithStartAndEnd_(__value)
             }
           }().variant)
         } else {

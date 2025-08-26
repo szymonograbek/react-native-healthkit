@@ -40,10 +40,10 @@ namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `WorkoutActivityTypePredicate` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct WorkoutActivityTypePredicate; }
 // Forward declaration of `WorkoutDurationPredicate` to properly resolve imports.
@@ -84,8 +84,8 @@ namespace margelo::nitro::healthkit { enum class WorkoutSessionLocationType; }
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 #include "WorkoutActivityTypePredicate.hpp"
 #include "WorkoutDurationPredicate.hpp"
 #include "PredicateForWorkoutsOr.hpp"

@@ -62,7 +62,10 @@ func createPredicateForWorkout(filter: PredicateForWorkouts) throws -> NSPredica
 }
 
 func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateFromWorkout_PredicateWithStartAndEnd_WorkoutActivityTypePredicate_WorkoutDurationPredicate_PredicateForWorkoutsOr_PredicateForWorkoutsAnd?) throws -> NSPredicate? {
+    print("[HEALTHKIT DEBUG] 🔍 createPredicateForWorkout called with filter: \(String(describing: filter))")
+
     if let filter = filter {
+        print("[HEALTHKIT DEBUG] 🔍 Filter exists, processing variant...")
         switch filter {
         case .first(let uuidWrapper):
             return HKQuery.predicateForObject(with: try initializeUUID(uuidWrapper.uuid))
@@ -76,6 +79,7 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
           }
           throw RuntimeError.error(withMessage: "[react-native-healthkit] Failed to initialize workout for filter")
         case .fifth(let dateFilter):
+            print("[HEALTHKIT DEBUG] 🔍 Creating date predicate with startDate: \(String(describing: dateFilter.startDate)), endDate: \(String(describing: dateFilter.endDate))")
             return createDatePredicate(dateFilter: dateFilter)
         case .sixth(let activityType):
             if let activityType = HKWorkoutActivityType.init(rawValue: UInt(activityType.workoutActivityType.rawValue)) {
@@ -98,6 +102,8 @@ func createPredicateForWorkout(filter: Variant_PredicateWithUUID_PredicateWithUU
                     return try createPredicateForWorkout(filter: predicate)
                 })
         }
+    } else {
+        print("[HEALTHKIT DEBUG] 🔍 No filter provided, returning nil predicate")
     }
 
     return nil

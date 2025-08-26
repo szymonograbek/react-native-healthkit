@@ -24,10 +24,10 @@ namespace margelo::nitro::healthkit { struct PredicateWithUUID; }
 namespace margelo::nitro::healthkit { struct PredicateWithUUIDs; }
 // Forward declaration of `PredicateWithMetadataKey` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateWithMetadataKey; }
-// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
-namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `PredicateFromWorkout` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct PredicateFromWorkout; }
+// Forward declaration of `PredicateWithStartAndEnd` to properly resolve imports.
+namespace margelo::nitro::healthkit { struct PredicateWithStartAndEnd; }
 // Forward declaration of `WorkoutActivityTypePredicate` to properly resolve imports.
 namespace margelo::nitro::healthkit { struct WorkoutActivityTypePredicate; }
 // Forward declaration of `WorkoutDurationPredicate` to properly resolve imports.
@@ -38,8 +38,8 @@ namespace margelo::nitro::healthkit { struct WorkoutDurationPredicate; }
 #include "PredicateWithUUID.hpp"
 #include "PredicateWithUUIDs.hpp"
 #include "PredicateWithMetadataKey.hpp"
-#include "PredicateWithStartAndEnd.hpp"
 #include "PredicateFromWorkout.hpp"
+#include "PredicateWithStartAndEnd.hpp"
 #include "WorkoutActivityTypePredicate.hpp"
 #include "WorkoutDurationPredicate.hpp"
 
@@ -50,11 +50,11 @@ namespace margelo::nitro::healthkit {
    */
   struct PredicateForWorkoutsOr {
   public:
-    std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate>> OR     SWIFT_PRIVATE;
+    std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate>> OR     SWIFT_PRIVATE;
 
   public:
     PredicateForWorkoutsOr() = default;
-    explicit PredicateForWorkoutsOr(std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate>> OR): OR(OR) {}
+    explicit PredicateForWorkoutsOr(std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate>> OR): OR(OR) {}
   };
 
 } // namespace margelo::nitro::healthkit
@@ -69,12 +69,12 @@ namespace margelo::nitro {
     static inline PredicateForWorkoutsOr fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       jsi::Object obj = arg.asObject(runtime);
       return PredicateForWorkoutsOr(
-        JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::fromJSI(runtime, obj.getProperty(runtime, "OR"))
+        JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::fromJSI(runtime, obj.getProperty(runtime, "OR"))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const PredicateForWorkoutsOr& arg) {
       jsi::Object obj(runtime);
-      obj.setProperty(runtime, "OR", JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::toJSI(runtime, arg.OR));
+      obj.setProperty(runtime, "OR", JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::toJSI(runtime, arg.OR));
       return obj;
     }
     static inline bool canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
@@ -82,7 +82,7 @@ namespace margelo::nitro {
         return false;
       }
       jsi::Object obj = value.getObject(runtime);
-      if (!JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateWithStartAndEnd, PredicateFromWorkout, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::canConvert(runtime, obj.getProperty(runtime, "OR"))) return false;
+      if (!JSIConverter<std::vector<std::variant<PredicateWithUUID, PredicateWithUUIDs, PredicateWithMetadataKey, PredicateFromWorkout, PredicateWithStartAndEnd, WorkoutActivityTypePredicate, WorkoutDurationPredicate>>>::canConvert(runtime, obj.getProperty(runtime, "OR"))) return false;
       return true;
     }
   };
