@@ -8,9 +8,11 @@ type PredicateWithUUIDs = {
   readonly uuids: readonly string[]
 }
 
+type PredicateDate = Date | null
+
 type PredicateWithStartAndEnd = {
-  readonly startDate?: Date
-  readonly endDate?: Date
+  readonly startDate: PredicateDate
+  readonly endDate?: PredicateDate
   readonly strictEndDate?: boolean
   readonly strictStartDate?: boolean
 }
