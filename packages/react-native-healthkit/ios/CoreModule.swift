@@ -22,6 +22,26 @@ func getUnitToUse(unitOverride: String?, quantityType: HKQuantityType) async thr
         return unit
     }
 
+    let authStatus = store.authorizationStatus(for: quantityType)
+
+    if authStatus != .sharingAuthorized {
+        switch quantityType.identifier {
+            case HKQuantityTypeIdentifier.activeEnergyBurned.rawValue,
+                HKQuantityTypeIdentifier.basalEnergyBurned.rawValue:
+                return .kilocalorie()
+            case HKQuantityTypeIdentifier.distanceWalkingRunning.rawValue,
+                HKQuantityTypeIdentifier.distanceCycling.rawValue,
+                HKQuantityTypeIdentifier.distanceSwimming.rawValue:
+                return .meter()
+            case HKQuantityTypeIdentifier.stepCount.rawValue:
+                return .count()
+            case HKQuantityTypeIdentifier.heartRate.rawValue:
+                return HKUnit.count().unitDivided(by: .minute())
+            default:
+                throw RuntimeError.error(withMessage: "[react-native-healthkit] Must specify a unit for \(quantityType.identifier) or grant permission")
+        }
+    }
+
     if let preferredUnit = try await getPreferredUnitsInternal(quantityTypes: [quantityType]).first?.value {
         return preferredUnit
     }
