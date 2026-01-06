@@ -214,14 +214,15 @@ export type FilterForWorkouts =
   | PredicateForWorkoutsOr
   | PredicateForWorkoutsAnd
 
+type OptionalFilterForWorkouts = FilterForWorkouts | undefined
 export interface WorkoutQueryOptionsWithAnchor {
-  filter?: FilterForWorkouts
+  filter?: OptionalFilterForWorkouts
   limit?: number
   anchor?: string
 }
 
 export interface WorkoutQueryOptions {
-  filter?: FilterForWorkouts
+  filter?: OptionalFilterForWorkouts
   limit?: number
   ascending?: boolean
 }

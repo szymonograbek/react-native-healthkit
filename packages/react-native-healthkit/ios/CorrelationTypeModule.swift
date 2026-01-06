@@ -77,14 +77,12 @@ class CorrelationTypeModule: HybridCorrelationTypeModuleSpec {
         to: Date
     ) throws -> Promise<[CorrelationSample]> {
         let correlationType = try initializeCorrelationType(typeIdentifier.stringValue)
-        let predicate = try createPredicate(
-          filter: Variant_PredicateWithUUID_PredicateWithUUIDs_PredicateWithMetadataKey_PredicateWithStartAndEnd_PredicateFromWorkout_FilterForSamplesAnd_FilterForSamplesOr.fourth(
-            PredicateWithStartAndEnd(
+        let predicate = createDatePredicate(
+          dateFilter: PredicateWithStartDate(
             startDate: from,
             endDate: to,
             strictEndDate: true,
             strictStartDate: true
-            )
           )
         )
 

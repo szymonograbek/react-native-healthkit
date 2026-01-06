@@ -8,12 +8,21 @@ type PredicateWithUUIDs = {
   readonly uuids: readonly string[]
 }
 
-type PredicateWithStartAndEnd = {
-  readonly startDate?: Date
+type PredicateWithStartDate = {
+  readonly startDate: Date
   readonly endDate?: Date
   readonly strictEndDate?: boolean
   readonly strictStartDate?: boolean
 }
+
+type PredicateWithEndDate = {
+  readonly startDate?: Date
+  readonly endDate: Date
+  readonly strictEndDate?: boolean
+  readonly strictStartDate?: boolean
+}
+
+type PredicateWithStartAndEnd = PredicateWithStartDate | PredicateWithEndDate
 
 type PredicateWithMetadataOperator =
   | 'equalTo'
@@ -74,11 +83,14 @@ export type PredicateForSamples =
   | PredicateWithMetadataKey
   | PredicateWithStartAndEnd
   | PredicateFromWorkout
+
+type OptionalFilterForSamples = FilterForSamples | undefined
+
 /**
  * Generic options for querying.
  */
 export interface GenericQueryOptions {
-  filter?: FilterForSamples
+  filter?: OptionalFilterForSamples
   readonly limit?: number
 }
 

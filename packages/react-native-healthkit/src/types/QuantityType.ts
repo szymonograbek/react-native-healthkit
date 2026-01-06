@@ -65,8 +65,10 @@ export interface IntervalComponents {
   readonly year?: number
 }
 
+type OptionalFilterForSamples = FilterForSamples | undefined
+
 export interface StatisticsQueryOptions {
-  filter?: FilterForSamples
+  filter?: OptionalFilterForSamples
   unit?: string
 }
 
